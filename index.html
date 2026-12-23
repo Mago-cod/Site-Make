@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maquiagem Profissional</title>
+  <meta name="description" content="Maquiagem profissional para noivas, eventos, editoriais e o dia a dia. Agende pelo WhatsApp." />
+  <meta name="theme-color" content="#c9827a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__logo" data-nome></span>
+      <span class="preloader__line"></span>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo"><span data-nome></span></a>
+      <nav class="nav" id="nav" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#depoimentos" class="nav__dep">Depoimentos</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#agendar" class="btn btn--sm">Agendar</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar tema claro/escuro">
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <canvas class="hero__sparkles" id="sparkles" aria-hidden="true"></canvas>
+      <div class="blob blob--1" aria-hidden="true"></div>
+      <div class="blob blob--2" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow reveal" data-slogan></p>
+          <h1 class="hero__title">
+            <span class="line"><span>Realce a sua</span></span>
+            <span class="line"><span><em>beleza</em> natural</span></span>
+          </h1>
+          <p class="hero__sub reveal">Maquiagem para noivas, eventos, ensaios e o dia a dia, com acabamento profissional e atendimento personalizado.</p>
+          <div class="hero__cta reveal">
+            <a href="#agendar" class="btn magnetic">Agendar horário</a>
+            <a href="#portfolio" class="btn btn--ghost magnetic">Ver portfólio</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <div class="hero__frame" data-parallax="0.08">
+            <img src="img/hero.jpg" alt="Maquiagem glam em tons rosé" width="900" height="1350" />
+          </div>
+          <div class="hero__badge float"><span>✦</span> Atendimento<br/>personalizado</div>
+          <div class="hero__ring" aria-hidden="true"></div>
+        </div>
+      </div>
+      <a href="#sobre" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+      <div class="container about">
+        <div class="about__media reveal reveal--left">
+          <img src="img/sobre.jpg" alt="Bancada de maquiagem com pincéis e paletas" loading="lazy" width="900" height="1350" />
+        </div>
+        <div class="about__text">
+          <p class="eyebrow reveal">Sobre mim</p>
+          <h2 class="title reveal">Olá, eu sou <em data-nome></em></h2>
+          <p class="reveal" data-sobre></p>
+          <ul class="about__list">
+            <li class="reveal"><span>01</span> Preparação de pele de acordo com cada tipo</li>
+            <li class="reveal"><span>02</span> Make pensada para a ocasião e o seu estilo</li>
+            <li class="reveal"><span>03</span> Agendamento simples pelo WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="section section--alt" id="servicos">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Serviços</p>
+          <h2 class="title reveal">Escolha a sua <em>make</em></h2>
+        </div>
+        <div class="services" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Portfólio</p>
+          <h2 class="title reveal">Trabalhos <em>recentes</em></h2>
+        </div>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="Filtrar portfólio"></div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- Depoimentos (só aparece se houver depoimentos no config) -->
+    <section class="section section--alt" id="depoimentos" hidden>
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal">Depoimentos</p>
+          <h2 class="title reveal">Quem já <em>fez</em></h2>
+        </div>
+        <div class="testimonials reveal">
+          <div class="testimonials__track" id="testimonials"></div>
+          <div class="testimonials__dots" id="tDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="eyebrow reveal">Dúvidas</p>
+          <h2 class="title reveal">Perguntas <em>frequentes</em></h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Agendamento -->
+    <section class="section section--book" id="agendar">
+      <div class="container book">
+        <div class="book__text">
+          <p class="eyebrow reveal">Agendamento</p>
+          <h2 class="title reveal">Reserve o seu <em>horário</em></h2>
+          <p class="reveal">Preencha os dados e a mensagem será aberta no WhatsApp, pronta para enviar. O horário é confirmado pela resposta.</p>
+        </div>
+        <form class="form reveal" id="bookForm" novalidate>
+          <div class="field">
+            <input id="fNome" name="nome" type="text" placeholder=" " required maxlength="60" autocomplete="name" />
+            <label for="fNome">Seu nome</label>
+          </div>
+          <div class="field">
+            <select id="fServico" name="servico" required><option value="" disabled selected></option></select>
+            <label for="fServico">Serviço</label>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <input id="fData" name="data" type="date" required />
+              <label for="fData" class="label--fixed">Data</label>
+            </div>
+            <div class="field">
+              <input id="fHora" name="hora" type="time" required />
+              <label for="fHora" class="label--fixed">Horário</label>
+            </div>
+          </div>
+          <div class="field">
+            <input id="fPessoas" name="pessoas" type="number" min="1" max="20" value="1" required />
+            <label for="fPessoas" class="label--fixed">Quantidade de pessoas</label>
+          </div>
+          <div class="field">
+            <textarea id="fObs" name="obs" rows="3" placeholder=" " maxlength="400"></textarea>
+            <label for="fObs">Observações (local, referência de make, etc.)</label>
+          </div>
+          <p class="form__msg" id="formMsg" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn--full magnetic">
+            <svg viewBox="0 0 24 24" class="wa-ico"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+            Enviar pelo WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="logo"><span data-nome></span></p>
+        <p class="footer__muted" data-cidade></p>
+      </div>
+      <div class="footer__links" id="socialLinks"></div>
+      <p class="footer__muted">© <span id="year"></span> <span data-nome></span>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="#agendar" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+  </a>
+  <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto" hidden>
+    <button type="button" class="lightbox__close" id="lbClose" aria-label="Fechar">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Próxima">›</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
